@@ -65,6 +65,34 @@ div.stButton>button{border-radius:10px;background:linear-gradient(90deg,#2864d7,
     line-height: 1.8 !important;
 }
 
+/* FIX: CHAT INPUT TYPING VISIBILITY */
+
+[data-testid="stChatInput"] textarea {
+    color: #111827 !important;
+    -webkit-text-fill-color: #111827 !important;
+    caret-color: #2563EB !important;
+    background-color: #FFFFFF !important;
+    font-size: 16px !important;
+    font-weight: 500 !important;
+}
+
+[data-testid="stChatInput"] textarea::placeholder {
+    color: #64748B !important;
+    -webkit-text-fill-color: #64748B !important;
+    opacity: 1 !important;
+}
+
+[data-testid="stChatInput"] {
+    background-color: #FFFFFF !important;
+    border: 1px solid #CBD5E1 !important;
+    border-radius: 12px !important;
+}
+
+[data-testid="stChatInput"] textarea:focus {
+    border-color: #2563EB !important;
+    outline: none !important;
+}
+
 </style>
 """, unsafe_allow_html=True)
 
