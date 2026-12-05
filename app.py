@@ -24,6 +24,47 @@ h1,h2,h3{font-family:'Space Grotesk',sans-serif!important;color:#f3f6ff}
 .kicker{color:#9bc2ff;letter-spacing:2px;font-size:11px;font-weight:700}
 div.stButton>button{border-radius:10px;background:linear-gradient(90deg,#2864d7,#6848cf);color:white;font-weight:700;border:1px solid #4777d9}
 [data-testid="stChatMessage"]{background:#101a2b;border:1px solid #243653;border-radius:14px}
+
+/* VENTUREFORGE CHAT TEXT VISIBILITY FIX */
+
+[data-testid="stChatMessage"] {
+    background: #101a2b !important;
+    border: 1px solid #345078 !important;
+    border-radius: 14px;
+}
+
+[data-testid="stChatMessage"] [data-testid="stMarkdownContainer"],
+[data-testid="stChatMessage"] [data-testid="stMarkdownContainer"] * {
+    color: #F1F5FF !important;
+}
+
+[data-testid="stChatMessage"] h1,
+[data-testid="stChatMessage"] h2,
+[data-testid="stChatMessage"] h3,
+[data-testid="stChatMessage"] strong {
+    color: #FFFFFF !important;
+}
+
+[data-testid="stChatMessage"] table {
+    color: #F1F5FF !important;
+    border-color: #526987 !important;
+}
+
+[data-testid="stChatMessage"] th {
+    background: #1B3150 !important;
+    color: #FFFFFF !important;
+}
+
+[data-testid="stChatMessage"] td {
+    color: #F1F5FF !important;
+    border-color: #526987 !important;
+}
+
+[data-testid="stChatMessage"] p,
+[data-testid="stChatMessage"] li {
+    line-height: 1.8 !important;
+}
+
 </style>
 """, unsafe_allow_html=True)
 
