@@ -179,56 +179,103 @@ for msg in st.session_state.history:
                     page = f", page {src['page']}" if src.get("page") is not None else ""
                     st.write(f"{src['source']}{page} · similarity {src['similarity']:.3f}")
 
+
 question = st.chat_input("Ask VentureForge about your startup...")
+
 if question:
-    st.session_state.history.append({"role": "user", "content": question})
-    with st.chat_message("user"): st.markdown(question)
+    st.session_state.history.append({
+        "role": "user",
+        "content": question
+    })
+
+    with st.chat_message("user"):
+        st.markdown(question)
+
     with st.chat_message("assistant"):
+
         if index is None:
-            st.warning("Upload the three vectorstore files before asking questions.")
-        elif not api_key:
-            st.warning("Configure GROQ_API_KEY in Streamlit Cloud → App settings → Secrets.")
-        else:
-            try:
-                with st.spinner("Retrieving knowledge and generating your answer..."):
-                    sources = search_context(question, index, chunks, embedder, top_k)
-                    answer = ask_groq(question, sources, api_key, model)
-                st.markdown(answer)
-             
-                  with st.expander(f"📚 Retrieved Knowledge Sources ({len(sources)})", expanded=True):
-                      for i, src in enumerate(sources, 1):
-
-                         with st.container(border=True):
-
-            source_name = src.get("source", "Unknown")
-            page = src.get("page")
-
-            st.markdown(f"### 📄 {i}. {source_name}")
-
-            if page is not None:
-                st.caption(f"Page: {page}")
-
-            st.caption(
-                f"Relevance Score: {src['similarity']:.3f}"
+            st.warning(
+                "Upload the three vectorstore files before asking questions."
             )
 
-            st.divider()
+        elif not api_key:
+            st.warning(
+                "Configure GROQ_API_KEY in Streamlit Cloud → App settings → Secrets."
+            )
 
-            passage = str(src.get("text", "")).strip()
+        else:
+            try:
+                with st.spinner(
+                    "Retrieving knowledge and generating your answer..."
+                ):
+                    sources = search_context(
+                        question, index, chunks, embedder, top_k
+                    )
 
-            st.markdown(passage if passage else "No text available.")
+                    answer = ask_groq(
+                        question, sources, api_key, model
+                    )
+
+                st.markdown(answer)
+
+                with st.expander(
+                    f"📚 Retrieved Knowledge Sources ({len(sources)})",
+                    expanded=True
+                ):
+                    for i, src in enumerate(sources, 1):
+
+                        with st.container(border=True):
+
+                            source_name = src.get(
+                                "source", "Unknown"
+                            )
+                            page = src.get("page")
+
+                            st.markdown(
+                                f"### 📄 {i}. {source_name}"
+                            )
+
+                            if page is not None:
+                                st.caption(f"Page: {page}")
+
+                            st.caption(
+                                f"Relevance Score: {src['similarity']:.3f}"
+                            )
+
+                            st.divider()
+
+                            passage = str(
+                                src.get("text", "")
+                            ).strip()
+
+                            st.markdown(
+                                passage if passage else "No text available."
+                            )
+
                 st.session_state.history.append({
-                    "role": "assistant", "content": answer,
-                    "sources": [{"source": x.get("source","Unknown"), "page": x.get("page"),
-                                 "similarity": x["similarity"]} for x in sources]
+                    "role": "assistant",
+                    "content": answer,
+                    "sources": [
+                        {
+                            "source": x.get("source", "Unknown"),
+                            "page": x.get("page"),
+                            "similarity": x["similarity"]
+                        }
+                        for x in sources
+                    ]
                 })
+
             except Exception as exc:
-                st.error(str(exc))
-                st.caption("Check API key, model availability, vectorstore integrity and Streamlit logs.")
+                st.error(f"Error: {exc}")
+                st.caption(
+                    "Check API key, model availability, vectorstore integrity and Streamlit logs."
+                )
+
 
 if st.session_state.history and st.button("Clear conversation"):
     st.session_state.history = []
     st.rerun()
+
 
 st.divider()
 st.caption("VentureForge AI · Retrieved passages support answers; validate important business decisions independently.")
