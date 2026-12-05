@@ -194,11 +194,29 @@ if question:
                     sources = search_context(question, index, chunks, embedder, top_k)
                     answer = ask_groq(question, sources, api_key, model)
                 st.markdown(answer)
-                with st.expander("Retrieved source passages"):
-                    for src in sources:
-                        page = f" · Page {src['page']}" if src.get("page") is not None else ""
-                        st.markdown(f"**{src.get('source','Unknown')}{page}** · Similarity {src['similarity']:.3f}")
-                        st.write(src.get("text", "")[:700])
+             
+with st.expander(f"📚 Retrieved Knowledge Sources ({len(sources)})", expanded=True):
+    for i, src in enumerate(sources, 1):
+
+        with st.container(border=True):
+
+            source_name = src.get("source", "Unknown")
+            page = src.get("page")
+
+            st.markdown(f"### 📄 {i}. {source_name}")
+
+            if page is not None:
+                st.caption(f"Page: {page}")
+
+            st.caption(
+                f"Relevance Score: {src['similarity']:.3f}"
+            )
+
+            st.divider()
+
+            passage = str(src.get("text", "")).strip()
+
+            st.markdown(passage if passage else "No text available.")
                 st.session_state.history.append({
                     "role": "assistant", "content": answer,
                     "sources": [{"source": x.get("source","Unknown"), "page": x.get("page"),
