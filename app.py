@@ -195,10 +195,10 @@ if question:
                     answer = ask_groq(question, sources, api_key, model)
                 st.markdown(answer)
              
-with st.expander(f"📚 Retrieved Knowledge Sources ({len(sources)})", expanded=True):
-    for i, src in enumerate(sources, 1):
+                  with st.expander(f"📚 Retrieved Knowledge Sources ({len(sources)})", expanded=True):
+                      for i, src in enumerate(sources, 1):
 
-        with st.container(border=True):
+                         with st.container(border=True):
 
             source_name = src.get("source", "Unknown")
             page = src.get("page")
