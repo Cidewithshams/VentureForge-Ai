@@ -1,0 +1,11 @@
+streamlit>=1.42,<2
+
+requests>=2.31,<3
+
+numpy>=1.26,<2
+
+faiss-cpu>=1.8,<2
+
+sentence-transformers>=3.4,<6
+
+gTTS>=2.5,<3
